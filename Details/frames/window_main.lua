@@ -6675,6 +6675,11 @@ local buildSegmentTooltip = function(self, deltaTime)
 			end
 		end
 
+		-- Raven: archived segments from HearthDB (DetailsHDB).
+		if Details.DetailsHDB and Details.DetailsHDB.InjectArchiveMenu then
+			Details.DetailsHDB:InjectArchiveMenu(gameCooltip, instance)
+		end
+
 		GameCooltip:AddLine("$div", nil, nil, -5, -13)
 
 		----------- current

@@ -48,6 +48,15 @@ else
 	_UnitDetailedThreatSituation = UnitDetailedThreatSituation
 end
 
+-- Raven: UnitDetailedThreatSituation подменяется !RavenThreat уже после загрузки
+-- этого файла, поэтому локальный алиас выше держит оригинал (он всегда nil).
+-- Смотрим глобальную функцию в момент вызова.
+_UnitDetailedThreatSituation = function(source, target)
+	local f = _G.UnitDetailedThreatSituation
+	if type(f) ~= "function" then return nil end
+	return f(source, target)
+end
+
 local function CreatePluginFrames (data)
 
 	--> catch Details! main object
